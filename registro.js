@@ -25,11 +25,23 @@
   const decir = (texto, clase) => { estado.textContent = texto; estado.className = 'formulario-estado ' + (clase || ''); };
 
   const destinoInicial = (forma.getAttribute('action') || '').trim();
+  // Formularios de comunidad: se recuerda a la persona en este navegador (misma clave que acceso.js),
+  // para que las herramientas no le vuelvan a pedir el correo.
+  const recordar = () => {
+    if (!forma.dataset.cliente) return;
+    const v = n => (forma.elements[n] ? String(forma.elements[n].value || '').trim() : '');
+    try {
+      localStorage.setItem('marco-cliente-v1', JSON.stringify({
+        nombre: v('nombre'), correo: v('correo').toLowerCase(), whatsapp: v('whatsapp'), pais: v('pais'), perfil: v('perfil'),
+        comunicaciones: !!(forma.elements.comunicaciones && forma.elements.comunicaciones.checked), desde: new Date().toISOString()
+      }));
+    } catch (_) {}
+  };
 
   forma.addEventListener('submit', async e => {
     e.preventDefault();
     const destino = destinoInicial;
-    const origen = leer() || 'directo';
+    const origen = leer() || forma.dataset.origen || 'directo';
     forma.elements.origen.value = origen;
     forma.elements.pagina.value = location.pathname.split('/').pop() || 'index.html';
     ['utm_source', 'utm_medium', 'utm_campaign'].forEach(k => { forma.elements[k].value = params.get(k) || ''; });
@@ -44,6 +56,7 @@
       // no-cors: sirve para cualquier proveedor que reciba un POST de formulario.
       // La respuesta es opaca; lo que sí se detecta es la falta de conexión.
       await fetch(destino, { method: 'POST', body: new FormData(forma), mode: 'no-cors' });
+      recordar();
       decir(forma.dataset.mensaje || 'Listo, quedaste registrado. Revisa tu correo.', 'ok');
       setTimeout(() => {
         // un formulario puede traer su propio destino de éxito (p. ej. la descarga de un recurso)
