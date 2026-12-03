@@ -102,10 +102,14 @@
     <div>
       <p class="etiqueta">Cómo comprarlo</p>
       <h2 class="t-grande" style="margin-top: 1rem">Paga y recíbelo en tu correo</h2>
-      <p class="entrada-clara suave"><strong>Precio: $50.000 COP</strong> · <strong>50 % de descuento hasta el 30 de noviembre</strong> (precio regular $100.000 COP).</p>
+      <p class="entrada-clara suave" id="precio-texto"><strong>Precio: $70.000 COP</strong></p>
+      <div id="precio-invitacion" hidden style="margin-top: .8rem">
+        <p class="suave" style="margin: 0 0 .6rem"><strong>Hoy, $50.000</strong> si entras a la comunidad con tu correo.</p>
+        <a class="boton boton-lleno" href="comunidad.html?utm_source=libro&amp;next=libro.html">Entrar y pagar $50.000</a>
+      </div>
 
       <ol class="suave" style="margin-top: 1.2rem; padding-left: 1.2rem; display: grid; gap: 0.8rem">
-        <li><strong>Paga $50.000</strong> escaneando el QR desde la app de tu banco o enviando a la llave Bre-B de abajo.
+        <li><strong>Paga <span class="js-monto">$70.000</span></strong> escaneando el QR desde la app de tu banco o enviando a la llave Bre-B de abajo.
             En la descripción del pago escribe tu <strong>nombre completo</strong>.</li>
         <li><strong>Envía el comprobante</strong> por WhatsApp con el botón de abajo: se abre el chat con tus datos
             listos; solo adjuntas el pantallazo.</li>
@@ -113,7 +117,7 @@
       </ol>
 
       <div style="margin-top: 1.6rem; display: flex; gap: 1.4rem; flex-wrap: wrap; align-items: center">
-        <!-- QR Bre-B de la llave @BEU363 (cuenta Nu de Marco). Sin monto fijo: el comprador digita 50.000. No poner cédula ni número de cuenta en la página. -->
+        <!-- QR Bre-B de la llave @BEU363 (cuenta Nu de Marco). Sin monto fijo: el comprador digita el monto. No poner cédula ni número de cuenta en la página. -->
         <img src="assets/qr-pago.png" width="220" height="220" alt="Código QR de pago Bre-B del Dr. Marco Sosa" loading="lazy"
              style="background: #fff; padding: 0.5rem; border-radius: 0.5rem">
         <div>
@@ -216,6 +220,7 @@
       <h2 class="t-grande" id="acc-titulo">Deja tu correo para continuar</h2>
       <p class="acceso-motivo" id="acc-motivo">Este material es para quienes leen el libro o toman las clases del Dr. Marco Sosa.</p>
     </div>
+    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="acc-empresa">Empresa (déjalo vacío)</label><input type="text" id="acc-empresa" name="empresa" tabindex="-1" autocomplete="off"></div>
     <div class="campo campo-ancho">
       <label for="acc-nombre">Nombre completo</label>
       <input type="text" id="acc-nombre" name="nombre" autocomplete="name" required>
@@ -263,6 +268,17 @@
 </dialog>
 <script src="acceso.js"></script>
 <script>
+  // Precio: $70.000. Solo hoy (3-dic-2026), $50.000 para quienes entraron a la comunidad.
+  (() => {
+    const FIN = new Date('2026-12-04T00:00:00-05:00'), vigente = Date.now() < FIN;
+    let miembro = false;
+    try { miembro = !!(window.Acceso && Acceso.cliente()); } catch (_) {}
+    const monto = document.querySelector('.js-monto'), texto = document.getElementById('precio-texto'), inv = document.getElementById('precio-invitacion');
+    if (vigente && miembro) {
+      if (monto) monto.textContent = '$50.000';
+      if (texto) texto.innerHTML = '<strong>Precio de hoy para miembros: $50.000 COP</strong> (precio regular $70.000 COP).';
+    } else if (vigente && inv) { inv.hidden = false; }
+  })();
   // Embudo: si la persona ya está registrada, se anota que vio el libro y que dijo «ya pagué».
   (() => {
     try { if (window.Acceso && Acceso.cliente() && !sessionStorage.getItem('libro-visto')) { sessionStorage.setItem('libro-visto', '1'); Acceso.evento('libro_visto', 'libro Péptidos'); } } catch (_) {}

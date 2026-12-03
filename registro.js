@@ -60,6 +60,8 @@
       decir(forma.dataset.mensaje || 'Listo, quedaste registrado. Revisa tu correo.', 'ok');
       setTimeout(() => {
         // un formulario puede traer su propio destino de éxito (p. ej. la descarga de un recurso)
+        const sig = params.get('next');
+        if (forma.dataset.cliente && sig && /^[a-z0-9-]+\.html$/.test(sig)) { location.href = sig; return; }
         location.href = forma.dataset.exito || ('gracias.html?de=masterclass&origen=' + encodeURIComponent(origen));
       }, 1200);
     } catch (_) {

@@ -90,6 +90,12 @@
   </div>
 </header>
 
+<section class="seccion seccion-clara" id="ya-miembro" hidden>
+  <div class="envoltura">
+    <p class="entrada">Ya eres parte de la comunidad. <a class="boton boton-lleno" href="bienvenida.html">Ir a mi espacio</a></p>
+  </div>
+</section>
+
 <section class="seccion seccion-verde" id="unirme">
   <div class="envoltura registro-reja">
     <div>
@@ -108,7 +114,7 @@
     </div>
 
     <form class="formulario" id="registro-masterclass" method="post" action="https://script.google.com/macros/s/AKfycbwEL4f2gnd-rn-9zBLa86pQoiSxLk0jzFlZespdhnEGVPBkZ0_LNBFhuRnrzF1fnMvrJw/exec"
-          data-mensaje="Listo. Ya eres parte de la comunidad." data-exito="recursos.html"
+          data-mensaje="Listo. Ya eres parte de la comunidad." data-exito="bienvenida.html"
           data-origen="comunidad" data-cliente="si">
       <div class="campo campo-ancho">
         <label for="c-nombre">Nombre</label>
@@ -135,6 +141,41 @@
           <option>Paciente o persona interesada</option>
           <option>Otro</option>
         </select>
+      </div>
+      <div class="campo">
+        <label for="c-ciudad">Ciudad</label>
+        <input type="text" id="c-ciudad" name="ciudad" autocomplete="address-level2">
+      </div>
+      <div class="campo">
+        <label for="c-consultorio">¿Tienes consultorio, clínica o centro?</label>
+        <select id="c-consultorio" name="consultorio">
+          <option value="">Elige una opción</option>
+          <option>Sí</option>
+          <option>No</option>
+        </select>
+      </div>
+      <div class="campo campo-ancho">
+        <label for="c-tema">¿Qué tema te interesa más?</label>
+        <select id="c-tema" name="tema">
+          <option value="">Elige una opción</option>
+          <option>Sueroterapia</option>
+          <option>Péptidos y moléculas bioactivas</option>
+          <option>Medicina integrativa</option>
+          <option>Nutrición y bienestar</option>
+        </select>
+      </div>
+      <div class="campo campo-ancho">
+        <label for="c-academico">¿Te interesan actividades académicas con el Dr. Marco Sosa?</label>
+        <select id="c-academico" name="academico">
+          <option value="">Elige una opción</option>
+          <option>Sí</option>
+          <option>Tal vez</option>
+          <option>No</option>
+        </select>
+      </div>
+      <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+        <label for="c-empresa">Empresa (déjalo vacío)</label>
+        <input type="text" id="c-empresa" name="empresa" tabindex="-1" autocomplete="off">
       </div>
       <input type="hidden" name="interes" value="">
       <input type="hidden" name="origen" value="comunidad">
@@ -264,5 +305,8 @@
 </footer>
 <script src="revelar.js"></script>
 <script src="registro.js"></script>
+<script>
+  try { if (localStorage.getItem('marco-cliente-v1')) document.getElementById('ya-miembro').hidden = false; } catch (_) {}
+</script>
 </body>
 </html>

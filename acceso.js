@@ -6,7 +6,7 @@
    y los resultados que el lector pide enviar (el script anterior guarda una fila y un aviso por cada envío). */
 (() => {
   'use strict';
-  const CRM_ACTIVO = false;
+  const CRM_ACTIVO = true;
   const CLAVE = 'marco-cliente-v1';
   const $ = s => document.querySelector(s);
   const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE)); } catch (_) { return null; } };
