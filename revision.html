@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión del equipo | Dr. Marco Sosa</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="estilos.css">
+<script>
+  // Solo si hay JavaScript se habilita el estado oculto del revelado.
+  // Sin esto, un fallo del script dejaría la página en blanco.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+  }
+</script>
+<style>
+.rev{max-width:60rem;margin:0 auto;padding:2rem 1rem 4rem}
+.rev h2{margin:2rem 0 .5rem}
+.rev ul{list-style:none;padding:0;margin:0}
+.rev li{display:flex;gap:.75rem;justify-content:space-between;align-items:baseline;padding:.55rem 0;border-bottom:1px solid rgba(0,0,0,.12)}
+.rev button.ab{background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:underline;padding:0}
+.rev small{opacity:.65;white-space:nowrap}
+.rev input{font:inherit;padding:.6rem .8rem;margin:.4rem .5rem .4rem 0}
+.rev pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.05);padding:1rem;border-radius:.5rem;max-height:75vh;overflow:auto}
+#msg{color:#a33;min-height:1.4em}
+</style>
+
+<!-- ===== generado por Web/publicar.py — no editar acá ===== -->
+<link rel="canonical" href="https://drmarcososa.com/revision.html">
+<meta name="robots" content="noindex,nofollow">
+<meta name="author" content="Dr. Marco Aurelio Sosa Giraldo">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Dr. Marco Sosa">
+<meta property="og:title" content="Revisión del equipo | Dr. Marco Sosa">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://drmarcososa.com/revision.html">
+<meta property="og:image" content="https://drmarcososa.com/assets/dr-marco-sosa-1000.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Revisión del equipo | Dr. Marco Sosa">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="https://drmarcososa.com/assets/dr-marco-sosa-1000.jpg">
+<link rel="icon" href="assets/sello-redondo.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/sello-redondo.png">
+<meta name="theme-color" content="#173F33">
+<!-- ===== fin del bloque generado ===== -->
+</head>
+<body>
+<main class="rev">
+  <p class="rotulo">Solo equipo</p>
+  <h1>Revisión del proyecto</h1>
+  <form id="f">
+    <p>Escribe la clave que te dieron para ver el material en construcción.</p>
+    <label for="c" class="sr-only">Clave</label>
+    <input id="c" type="password" autocomplete="current-password" required>
+    <button class="boton" type="submit">Entrar</button>
+    <p id="msg" role="alert"></p>
+  </form>
+  <div id="lista" hidden></div>
+  <div id="vista" hidden><p><button class="ab" id="volver">← Volver a la lista</button> · <span id="vt"></span></p><pre id="vp"></pre></div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const B = '/assets/revision/';
+  let K = null, M = null;
+  const u8 = b => new Uint8Array(b);
+  const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+  async function dec(buf) {
+    const d = u8(buf);
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, K, d.slice(12));
+  }
+  document.getElementById('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = document.getElementById('msg'); msg.textContent = '';
+    try {
+      const raw = u8(await (await fetch(B + 'm.enc')).arrayBuffer());
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(document.getElementById('c').value), 'PBKDF2', false, ['deriveKey']);
+      K = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: raw.slice(0, 16), iterations: 200000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      M = JSON.parse(new TextDecoder().decode(await dec(raw.slice(16))));
+    } catch (_) { K = null; msg.textContent = 'Clave incorrecta.'; return; }
+    document.getElementById('f').hidden = true;
+    const L = document.getElementById('lista'); L.hidden = false;
+    const g = {}; M.forEach(x => (g[x.g] = g[x.g] || []).push(x));
+    Object.keys(g).forEach(n => {
+      const h = document.createElement('h2'); h.textContent = n; L.appendChild(h);
+      const ul = document.createElement('ul');
+      g[n].forEach(x => {
+        const li = document.createElement('li'), b = document.createElement('button'), s = document.createElement('small');
+        b.className = 'ab'; b.textContent = x.t; s.textContent = kb(x.b);
+        b.onclick = () => abrir(x); li.append(b, s); ul.appendChild(li);
+      });
+      L.appendChild(ul);
+    });
+  });
+  async function abrir(x) {
+    const buf = await dec(await (await fetch(B + x.f + '.enc')).arrayBuffer());
+    if (/^text\/(plain|markdown)|json|subrip/.test(x.m) || /\.(md|srt)$/.test(x.t)) {
+      document.getElementById('lista').hidden = true; document.getElementById('vista').hidden = false;
+      document.getElementById('vt').textContent = x.t;
+      document.getElementById('vp').textContent = new TextDecoder().decode(buf); scrollTo(0, 0); return;
+    }
+    const url = URL.createObjectURL(new Blob([buf], { type: x.m }));
+    if (x.m === 'application/pdf' || x.m === 'text/html') window.open(url, '_blank');
+    else { const a = document.createElement('a'); a.href = url; a.download = x.t.split('/').pop(); a.click(); }
+  }
+  document.getElementById('volver').onclick = () => { document.getElementById('vista').hidden = true; document.getElementById('lista').hidden = false; };
+})();
+</script>
+</body>
+</html>
