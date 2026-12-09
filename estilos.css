@@ -957,3 +957,5 @@ a.modulo-caja:hover { border-color: var(--verde-bosque); background: var(--verde
 
 /* atributo hidden siempre gana (los botones lo pisaban con display:inline-flex) */
 [hidden] { display: none !important; }
+/* «Mi espacio»: la entrada a libros, cursos y plataforma (vive en /espacio/ del mismo dominio) */
+.nav-enlaces a.nav-espacio { border: 1.5px solid currentColor; border-radius: 999px; padding: 0.35rem 0.9rem; }
